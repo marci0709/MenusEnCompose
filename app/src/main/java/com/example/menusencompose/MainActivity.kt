@@ -4,6 +4,7 @@ import android.os.Bundle
 import androidx.activity.ComponentActivity
 import androidx.activity.compose.setContent
 import androidx.activity.enableEdgeToEdge
+import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.layout.fillMaxSize
@@ -21,10 +22,16 @@ import androidx.compose.material3.ExperimentalMaterial3Api
 import androidx.compose.material3.FloatingActionButton
 import androidx.compose.material3.Icon
 import androidx.compose.material3.IconButton
+import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Scaffold
 import androidx.compose.material3.Text
 import androidx.compose.material3.TopAppBar
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableIntStateOf
+import androidx.compose.runtime.saveable.rememberSaveable
+import androidx.compose.runtime.setValue
+import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.sp
@@ -63,16 +70,20 @@ fun AppNavigation() {
 // Función Composable que crea un Scaffold personalizado
 @Composable
 fun CustomScaffold(navController: NavController) {
+    // Estado: cuántas veces se presionó el botón flotante.
+    // rememberSaveable conserva el valor al ir a otra vista y volver, o al rotar el celular.
+    var contador by rememberSaveable { mutableIntStateOf(0) }
+
     Scaffold(
         // Barra superior
         topBar = { CustomTopBar(navController) },
         // Barra inferior
         bottomBar = { CustomBottomBar(navController) },
-        // Botón flotante personalizado
-        floatingActionButton = { CustomFAB() },
-        // Contenido principal
+        // Botón flotante: al presionarlo aumenta el contador
+        floatingActionButton = { CustomFAB(onClick = { contador++ }) },
+        // Contenido principal: muestra el valor del contador
         content = { padding ->
-            CustomContent(padding)
+            CustomContent(padding, contador)
         }
     )
 }
@@ -137,13 +148,10 @@ fun CustomBottomBar(navController: NavController) {
     }
 }
 
-// Botón flotante
+// Botón flotante: recibe la acción a ejecutar al presionarlo
 @Composable
-fun CustomFAB() {
-    FloatingActionButton(
-        // Acción al hacer clic en el botón (sin definir todavía)
-        onClick = { /*TODO*/ }
-    ) {
+fun CustomFAB(onClick: () -> Unit) {
+    FloatingActionButton(onClick = onClick) {
         Text(
             fontSize = 24.sp, // Tamaño de fuente del texto del botón
             text = "+"        // Texto del botón
@@ -151,20 +159,25 @@ fun CustomFAB() {
     }
 }
 
-// Contenido principal
+// Contenido principal: muestra cuántas veces se presionó el botón
 @Composable
-fun CustomContent(padding: PaddingValues) {
+fun CustomContent(padding: PaddingValues, contador: Int) {
     Column(
-        // Modificadores de estilo de la columna
         modifier = Modifier
-            // Ocupar todo el espacio disponible
             .fillMaxSize()
             .padding(padding),
-        // Contenido de la aplicación
-        content = {
-            Text(text = "My app content")
-        }
-    )
+        horizontalAlignment = Alignment.CenterHorizontally,
+        verticalArrangement = Arrangement.Center
+    ) {
+        Text(
+            text = "Veces que presionaste el botón:",
+            style = MaterialTheme.typography.titleMedium
+        )
+        Text(
+            text = "$contador",
+            style = MaterialTheme.typography.displayLarge
+        )
+    }
 }
 
 @Preview(showBackground = true)
