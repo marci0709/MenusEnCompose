@@ -28,6 +28,10 @@ import androidx.compose.runtime.Composable
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.sp
+import androidx.navigation.NavController
+import androidx.navigation.compose.NavHost
+import androidx.navigation.compose.composable
+import androidx.navigation.compose.rememberNavController
 import com.example.menusencompose.ui.theme.MenusEnComposeTheme
 
 class MainActivity : ComponentActivity() {
@@ -36,18 +40,28 @@ class MainActivity : ComponentActivity() {
         enableEdgeToEdge()
         setContent {
             MenusEnComposeTheme {
-                CustomScaffold()
+                AppNavigation()
             }
         }
     }
 }
 
+// Define las pantallas (rutas) de la app
+@Composable
+fun AppNavigation() {
+    val navController = rememberNavController()
+    NavHost(navController = navController, startDestination = "home") {
+        composable("home") { CustomScaffold(navController) }
+        composable("profile") { ProfileScreen(navController) }
+    }
+}
+
 // Función Composable que crea un Scaffold personalizado
 @Composable
-fun CustomScaffold() {
+fun CustomScaffold(navController: NavController) {
     Scaffold(
         // Barra superior
-        topBar = { CustomTopBar() },
+        topBar = { CustomTopBar(navController) },
         // Barra inferior
         bottomBar = { CustomBottomBar() },
         // Botón flotante personalizado
@@ -62,7 +76,7 @@ fun CustomScaffold() {
 // Barra superior
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
-fun CustomTopBar() {
+fun CustomTopBar(navController: NavController) {
     TopAppBar(
         navigationIcon = {
             IconButton(onClick = { /*TODO*/ }) {
@@ -77,10 +91,11 @@ fun CustomTopBar() {
                     contentDescription = null
                 )
             }
-            IconButton(onClick = { /*TODO*/ }) {
+            // Botón de cuenta: navega a la vista de perfil
+            IconButton(onClick = { navController.navigate("profile") }) {
                 Icon(
                     imageVector = Icons.Outlined.AccountCircle,
-                    contentDescription = null
+                    contentDescription = "Perfil"
                 )
             }
         }
@@ -140,6 +155,6 @@ fun CustomContent(padding: PaddingValues) {
 @Composable
 fun CustomScaffoldPreview() {
     MenusEnComposeTheme {
-        CustomScaffold()
+        CustomScaffold(navController = rememberNavController())
     }
 }
