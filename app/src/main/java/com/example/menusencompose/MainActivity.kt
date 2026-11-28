@@ -9,10 +9,10 @@ import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.padding
 import androidx.compose.material.icons.Icons
-import androidx.compose.material.icons.filled.Build
-import androidx.compose.material.icons.filled.Delete
 import androidx.compose.material.icons.filled.Favorite
-import androidx.compose.material.icons.filled.Menu
+import androidx.compose.material.icons.filled.Notifications
+import androidx.compose.material.icons.filled.Settings
+import androidx.compose.material.icons.filled.Star
 import androidx.compose.material.icons.outlined.AccountCircle
 import androidx.compose.material.icons.rounded.Menu
 import androidx.compose.material.icons.rounded.Search
@@ -53,6 +53,10 @@ fun AppNavigation() {
     NavHost(navController = navController, startDestination = "home") {
         composable("home") { CustomScaffold(navController) }
         composable("profile") { ProfileScreen(navController) }
+        composable("destacados") { DestacadosScreen(navController) }
+        composable("favoritos") { FavoritosScreen(navController) }
+        composable("notificaciones") { NotificacionesScreen(navController) }
+        composable("ajustes") { AjustesScreen(navController) }
     }
 }
 
@@ -63,7 +67,7 @@ fun CustomScaffold(navController: NavController) {
         // Barra superior
         topBar = { CustomTopBar(navController) },
         // Barra inferior
-        bottomBar = { CustomBottomBar() },
+        bottomBar = { CustomBottomBar(navController) },
         // Botón flotante personalizado
         floatingActionButton = { CustomFAB() },
         // Contenido principal
@@ -102,30 +106,33 @@ fun CustomTopBar(navController: NavController) {
     )
 }
 
-// Barra inferior
+// Barra inferior: cada botón navega a su propia vista
 @Composable
-fun CustomBottomBar() {
+fun CustomBottomBar(navController: NavController) {
     BottomAppBar {
         IconButton(
-            onClick = { print("Build") },
+            onClick = { navController.navigate("destacados") },
             modifier = Modifier.weight(1f)
         ) {
-            Icon(Icons.Filled.Build, contentDescription = "Build description")
+            Icon(Icons.Filled.Star, contentDescription = "Destacados")
         }
-        IconButton(onClick = { print("Menu") },
+        IconButton(
+            onClick = { navController.navigate("favoritos") },
             modifier = Modifier.weight(1f)
         ) {
-            Icon(Icons.Filled.Menu, contentDescription = "Menu description")
+            Icon(Icons.Filled.Favorite, contentDescription = "Favoritos")
         }
-        IconButton(onClick = { print("Favorite") },
+        IconButton(
+            onClick = { navController.navigate("notificaciones") },
             modifier = Modifier.weight(1f)
         ) {
-            Icon(Icons.Filled.Favorite, contentDescription = "Favorite description")
+            Icon(Icons.Filled.Notifications, contentDescription = "Notificaciones")
         }
-        IconButton(onClick = { print("Delete") },
+        IconButton(
+            onClick = { navController.navigate("ajustes") },
             modifier = Modifier.weight(1f)
         ) {
-            Icon(Icons.Filled.Delete, contentDescription = "Delete description")
+            Icon(Icons.Filled.Settings, contentDescription = "Ajustes")
         }
     }
 }
