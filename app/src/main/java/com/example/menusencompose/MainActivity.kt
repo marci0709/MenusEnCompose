@@ -106,16 +106,25 @@ fun CustomTopBar(navController: NavController) {
 @Composable
 fun CustomBottomBar() {
     BottomAppBar {
-        IconButton(onClick = { print("Build") }) {
+        IconButton(
+            onClick = { print("Build") },
+            modifier = Modifier.weight(1f)
+        ) {
             Icon(Icons.Filled.Build, contentDescription = "Build description")
         }
-        IconButton(onClick = { print("Menu") }) {
+        IconButton(onClick = { print("Menu") },
+            modifier = Modifier.weight(1f)
+        ) {
             Icon(Icons.Filled.Menu, contentDescription = "Menu description")
         }
-        IconButton(onClick = { print("Favorite") }) {
+        IconButton(onClick = { print("Favorite") },
+            modifier = Modifier.weight(1f)
+        ) {
             Icon(Icons.Filled.Favorite, contentDescription = "Favorite description")
         }
-        IconButton(onClick = { print("Delete") }) {
+        IconButton(onClick = { print("Delete") },
+            modifier = Modifier.weight(1f)
+        ) {
             Icon(Icons.Filled.Delete, contentDescription = "Delete description")
         }
     }
